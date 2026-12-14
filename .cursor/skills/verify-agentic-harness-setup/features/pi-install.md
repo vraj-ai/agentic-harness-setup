@@ -10,9 +10,9 @@ The Pi installer links `pi/` into an agent directory. Dry-run prints that plan a
 
 ## How to get to it (user POV)
 
-- Run `pi/install.sh` to install into `~/.pi/agent`.
+- Run `pi/install.sh` or `pi/install.ps1`. Without `--agent-dir` the target comes from `PI_CODING_AGENT_DIR` or defaults to `~/.pi/agent`.
 - Run `node pi/scripts/install.mjs --dry-run --agent-dir <path>` to see the plan for a specific directory.
-- Roll back a real install with `node pi/scripts/install.mjs --rollback` only after a real install. This feature does not roll back, because dry-run creates nothing to roll back.
+- Roll back a real install with `node pi/scripts/install.mjs --rollback` only after a real install. Rollback takes precedence over dry-run. Keep it out of verification.
 
 ## Driving it with verify.sh
 
@@ -22,7 +22,7 @@ Preconditions:
 - `pi/node_modules` may be absent. The dry-run must not create it.
 
 - **Dry run.** Run `.cursor/skills/verify-agentic-harness-setup/verify.sh pi-install`. Exit code `0`.
-- **Plan.** `pi-dry-run.out` contains `Dry run:` and `Would link`. If `pi/node_modules` does not exist, it also contains `Would install repository dependencies.`
+- **Plan.** `pi-dry-run.out` contains `Dry run:`, `Would link`, `Would update settings` and `Would seed`. If `pi/node_modules` does not exist, it also contains `Would install repository dependencies.`
 - **No directory.** The agent path the helper chose does not exist after the command.
 - **Proof.** `proof.txt` contains `pi dry-run ok`.
 

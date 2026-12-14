@@ -113,7 +113,6 @@ for path in "${PATHS[@]}"; do
     continue
   fi
   if [ -d "$src" ]; then
-    mkdir -p "$MIRROR/$path"
     rsync "${flags[@]}" "${RSYNC_EXCLUDES[@]}" "$src/" "$MIRROR/$path/" \
       | sed 's/^/  /'
   else

@@ -16,6 +16,7 @@ Mirror check compares `pi/` with a local clone of `github.com/vraj-ai/pi` and pr
 - Run `./scripts/mirror-check.sh --mirror <clone>` before publishing the pi mirror.
 - Run `./scripts/mirror-sync.sh --mirror <clone>` to copy, then review and commit in the mirror clone yourself.
 - Run `./scripts/mirror-sync.sh --dry-run --mirror <clone>` to see the plan.
+- `--delete` can remove absent listed paths and extra entries in synced directories. The verifier leaves it off.
 
 ## Driving it with verify.sh
 
@@ -24,6 +25,7 @@ Preconditions:
 - `verify.sh doctor` prints `doctor ok`, including `rsync` on `PATH`.
 - The helper builds a temp mirror from `pi/` and passes `--mirror` to it. There is no step that talks to GitHub.
 
+- Run `.cursor/skills/verify-agentic-harness-setup/verify.sh mirror`. The first dry run must leave an empty directory empty. A real copy seeds the comparison.
 - **In sync.** Exit 0 for the first check. `mirror-check-sync.out` contains `In sync.`
 - **Drift.** Append a line to the temp mirror's `README.md`. The check exits 1. `mirror-check-drift.out` contains `[DIFF] README.md` and a line that is exactly `Drift found.` A content diff does not claim paths are missing.
 - **Dry run.** `mirror-sync --dry-run` exits 0 and the drifted line is still in the temp `README.md`.
@@ -36,5 +38,5 @@ Preconditions:
 
 - The default mirror path is `~/Work/Projects/vraj-ai-pi` or `$PI_MIRROR_DIR`. Omitting `--mirror` on a machine that has that clone writes the operator's clone. This recipe always passes a temp path.
 - `--dry-run` is not proof that the copy is clean. The drifted line must still be present after the dry run, and absent only after the real sync.
-- `mirror-sync.sh` never commits. A clean check only proves the worktree matches `pi/`.
-- `package-lock.json` is gitignored and may be absent. Both scripts skip paths missing from `pi/`. Do not treat a `[skip]` for an absent path as drift.
+- `mirror-sync.sh` never commits. A clean check covers the listed paths and their exclusions.
+- `package-lock.json` is gitignored and may be absent. Both scripts skip missing source paths by default. Do not treat a `[skip]` for an absent path as drift.

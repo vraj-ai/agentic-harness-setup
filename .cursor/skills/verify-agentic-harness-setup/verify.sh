@@ -3,6 +3,7 @@
 # Disposable HOME, a copied repo for capture, and a temporary pi mirror.
 # Writes proof under artifacts/ and deletes only the scratch tree.
 set -euo pipefail
+unset OPENCODE_CONFIG_DIR OMP_AGENTS_DIR
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../" && pwd)"
 PROOF="${VERIFY_PROOF_DIR:-$ROOT/artifacts/verify-agentic-harness-setup}"
@@ -111,6 +112,8 @@ drive_sync() {
     "$home/.prime/agent/prompts/implement.md"
   grep -q "agentic-harness-setup v$version" "$PROOF/sync.out"
   [ ! -e "$home/Work/skills" ]
+  [ ! -e "$home/.pi/agent" ]
+  [ ! -e "$home/.agents/AGENTS.md" ]
   log "sync ok -> $home"
 }
 
@@ -151,28 +154,25 @@ drive_capture() {
     "$seeded_repo/prime-agent/agents/$MARKER"
   cmp -s "$seeded_home/.prime/agent/prompts/$MARKER" \
     "$seeded_repo/prime-agent/prompts/$MARKER"
+  cmp -s "$seeded_home/.prime/agent/extensions/subagent/$MARKER" "$seeded_repo/prime-agent/extensions/subagent/$MARKER"
   [ -f "$seeded_repo/opencode/agent/goals.md" ]
   [ ! -e "$ROOT/opencode/agent/$MARKER" ]
   [ ! -e "$ROOT/omp/agent/$MARKER" ]
   [ ! -e "$ROOT/prime-agent/agents/$MARKER" ]
+  [ ! -e "$ROOT/prime-agent/extensions/subagent/$MARKER" ]
+  [ ! -e "$ROOT/prime-agent/prompts/$MARKER" ]
   log "capture ok (empty skip + seeded copy; real repo untouched)"
 }
 
 drive_mirror() {
   local mirror="$WORK/pi-mirror"
-  mkdir -p "$mirror/.git"
-  local path
-  local paths=(
-    extensions skills themes scripts docs assets
-    AGENTS.md SYSTEM.md PROVENANCE.md README.md SETUP.md
-    keybindings.json package.json package-lock.json
-    settings.example.json tsconfig.json install.sh install.ps1
-  )
-  for path in "${paths[@]}"; do
-    [ -e "$ROOT/pi/$path" ] || continue
-    mkdir -p "$(dirname "$mirror/$path")"
-    cp -a "$ROOT/pi/$path" "$mirror/$path"
-  done
+  mkdir -p "$mirror"
+  run_logged mirror-empty-dry "$ROOT/scripts/mirror-sync.sh" --mirror "$mirror" --dry-run
+  [ "$RECORDED_STATUS" -eq 0 ]
+  [ -z "$(ls -A "$mirror")" ]
+  run_logged mirror-seed "$ROOT/scripts/mirror-sync.sh" --mirror "$mirror"
+  [ "$RECORDED_STATUS" -eq 0 ]
+  cmp -s "$ROOT/pi/README.md" "$mirror/README.md"
   run_logged mirror-check-sync "$ROOT/scripts/mirror-check.sh" --mirror "$mirror"
   [ "$RECORDED_STATUS" -eq 0 ]
   printf '\nverify drift\n' >>"$mirror/README.md"
@@ -209,6 +209,8 @@ drive_pi_install() {
   [ ! -e "$agent" ]
   grep -q "Dry run:" "$PROOF/pi-dry-run.out"
   grep -q "Would link" "$PROOF/pi-dry-run.out"
+  grep -q "Would update settings" "$PROOF/pi-dry-run.out"
+  grep -q "Would seed" "$PROOF/pi-dry-run.out"
   if [ -d "$ROOT/pi/node_modules" ]; then
     log "pi node_modules already present; dry-run does not repeat the install line"
   else
