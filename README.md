@@ -5,7 +5,7 @@ the **omp Roles**, **OpenCode** profiles, and the **Prime Agent** `@`-mention
 harness, plus the **Pi** tree (`pi/`, formerly `vraj-ai/Pi-Setup`). Sync scripts
 keep live installs aligned with [vraj-ai/skills](https://github.com/vraj-ai/skills).
 
-Current version: **0.4.1** (see [`VERSION`](VERSION)).
+Current version: **0.5.0** (see [`VERSION`](VERSION)).
 
 Skills stay portable. This repo is the machine overlay. Workflow skills live in
 `vraj-ai/skills`. Agents start at [`AGENTS.md`](AGENTS.md). The operating stack
@@ -79,6 +79,10 @@ Profiles that pin OpenCode Go: `contributor` and `council-glm`
 
 The skills repo is the template source for omp Roles and OpenCode profiles.
 This repo versions the snapshot and deploys it.
+
+The [Fleet Drive instruction](fleet-drive.md) is opt-in. Fleet's host installer
+adds it to the shared agent settings with `--agents`. Ordinary sync leaves those
+settings alone.
 
 - **Repo → live** (after clone or bump):
 

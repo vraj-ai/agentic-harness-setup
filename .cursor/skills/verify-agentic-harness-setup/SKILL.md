@@ -23,7 +23,7 @@ Ready means the script prints `PASS all` and exits 0. There is no process to lea
 .cursor/skills/verify-agentic-harness-setup/verify.sh doctor
 ```
 
-Doctor is read-only. It checks `bash`, `node`, `rsync`, and `diff` are on `PATH`, `VERSION` is non-empty, the omp, OpenCode, Prime Agent, and Pi trees exist, and `bash -n` accepts `scripts/*.sh` plus this skill's `verify.sh`. A failing doctor means do not drive.
+Doctor writes its proof and leaves agent settings alone. It checks `bash`, `node`, `rsync`, and `diff` are on `PATH`, `VERSION` is non-empty, the omp, OpenCode, Prime Agent, and Pi trees exist, and `bash -n` accepts `scripts/*.sh` plus this skill's `verify.sh`. A failing doctor means do not drive.
 
 ## Drive
 
@@ -40,7 +40,7 @@ Recipes and the observable end states are in `features/`. Start from the index. 
 
 ## Evidence
 
-Proof is appended to `artifacts/verify-agentic-harness-setup/proof.txt`, with per-step `*.out` and `*.err` beside it. Override the directory with `VERIFY_PROOF_DIR` when a run must not share that folder.
+Each run replaces `artifacts/verify-agentic-harness-setup/proof.txt`, with per-step `*.out` and `*.err` beside it. Override the directory with `VERIFY_PROOF_DIR` when a run must not share that folder.
 
 The proof has to show the command, the exit code, and the resulting files:
 

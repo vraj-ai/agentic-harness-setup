@@ -25,12 +25,12 @@ Preconditions:
 - **OpenCode landed.** The disposable home's `.config/opencode/agent/goals.md` and `.config/opencode/command/goal.md` match the repo byte for byte.
 - **omp landed.** `.omp/agent/agents/grill.md` and `.omp/agent/agents/ship.md` match the repo.
 - **Prime Agent landed.** `.prime/agent/extensions/subagent/index.ts`, `.prime/agent/agents/contributor.md`, and `.prime/agent/prompts/implement.md` match the repo.
-- **No skills clone invented.** The disposable home has no `Work/skills` directory.
+- **No other installs.** The disposable home has no `Work/skills`, `.pi/agent` or `.agents/AGENTS.md`.
 - **Proof.** `artifacts/verify-agentic-harness-setup/sync.out` keeps the script's own `[ok]` lines.
 
 ## Gotchas
 
 - `sync.sh` follows the real `$HOME` unless the helper replaces it. Running it by hand writes the operator's live config.
-- Prime Agent paths have no override other than `HOME`. OpenCode honors `$OPENCODE_CONFIG_DIR` and omp honors `$OMP_AGENTS_DIR`; a partial override still writes Prime Agent into `$HOME`.
+- Prime Agent paths have no override other than `HOME`. OpenCode honors `$OPENCODE_CONFIG_DIR` and omp honors `$OMP_AGENTS_DIR`; the helper clears both overrides.
 - If `~/Work/skills/harness` already exists, sync also copies templates there. The disposable home must not contain that directory, or this recipe is no longer the empty-clone case.
 - Pi is not part of this command. A home with no `~/.pi/agent` is the expected result.

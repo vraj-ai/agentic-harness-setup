@@ -1,0 +1,1 @@
+For finished files the user asked for, run `~/Work/FleetDrive/drive put FILE... PROJECT/TASK --link` and return the verified private links. Use `~/Work/FleetDrive/drive find LINK_OR_WORDS` to resume. Keep code changes in the repo and drafts, logs, secrets and personal files out of Drive.
