@@ -84,6 +84,13 @@ The [Fleet Drive instruction](fleet-drive.md) is opt-in. Fleet's host installer
 adds it to the shared agent settings with `--agents`. Ordinary sync leaves those
 settings alone.
 
+The [Fleet Desk instruction](fleet-desk.md) is a separate opt-in for project
+updates. Install Fleet's project client and map the approved folders on each
+machine first. Check that `~/Work/FleetDesk/project status` returns the intended
+project inside a registered checkout and nothing outside. Back up the agent
+instructions, then add the paragraph once to the shared file each client reads.
+Keep existing links intact. Remove only that paragraph to opt out.
+
 - **Repo → live** (after clone or bump):
 
   ```bash
