@@ -2,7 +2,9 @@
 
 Machine harness for this account. Skills live in [vraj-ai/skills](https://github.com/vraj-ai/skills). This repo versions omp Roles, OpenCode profiles, the Prime Agent `@`-mention harness, and the Pi tree. Why the stack is shaped this way: `CONTEXT/architecture.md`.
 
-Self-merge is off (fleet ADR 0003). Open a PR. Do not merge it. Do not force-push `main`. No secrets.
+Current frontier models take ambitious, end-to-end autonomous work and authorized swarms: Opus 5.6, Sonnet 5.6, Gemini 4 Neon, DeepSeek V4.1 Flash 1214, SWE 2.1, and Grok 4.7. They run across Claude, Google AI Pro, OpenCode Go, Devin Pro, and xAI. Give the outcome, the constraints, and the verification bar. Keep coupled work with one owner. A swarm needs explicit authorization, disjoint assignments, and a lead who checks the combined result.
+
+Self-merge is off (fleet ADR 0003). Open a ready-to-review PR. Never open a draft. Do not merge it. Do not force-push `main`. No secrets.
 
 ## Verify, every time
 
@@ -16,17 +18,21 @@ Proof is written to `artifacts/verify-agentic-harness-setup/`. That directory is
 
 A change that skips this step is not done. `/maintain-verification-skill` keeps the feature map honest after the surfaces change.
 
-## Which skill, when
+## Delivery
 
-pstack `poteto-mode` is the inner engineering loop. vraj-ai/skills owns the tracker and delivery. Use one path:
+Start delivery with `/ship` (v5.2.0). Size by the behavior at risk:
 
-| Situation | What to run |
-|---|---|
-| One file, or the change is obvious | `ship` |
-| Crosses modules, a design fork, or a bug whose cause is unknown | `ship`, and inside it poteto-mode: understand (`how` / `why`) → design (`architect`) → build → **verify** → `interrogate` → ship |
-| More than one session, or a program of work | `grill` → `issues` → `ship` per issue. `snapshot` to hand off. `goals` only when the task is an autonomous plan (the omp `goals` Role). |
+| Size | When | What to do |
+|---|---|---|
+| Small | Obvious, low-risk fix | Build directly |
+| Medium | One verifiable unit with a clear design | Trace affected callers and build inline |
+| Feature | Unresolved design, several units, or material risk to contracts, permissions, data, concurrency, or providers | Resolve the decision (`/how`, `/why`, `/architect`, `/grill` as needed). Use `/poteto-mode` for complex work. Keep coupled changes together. |
 
-omp invocation Roles in `omp/agent/` autoload the skill of the same name: `grill`, `issues`, `ship`, `snapshot`, `goals`. Worker Roles (`researcher`, `builder`, `reviewer`, `adversary`, `small-task`) never spawn.
+Prove the result with this repo's `verify-*` skill after the last edit. Hand the open PR to `/land` (v2.1.0) for readiness. `/land` merges only with explicit authority. Without that grant, report readiness and who must act.
+
+Product questions only: `/grill`. Queue agreed work without building: `/issues`. Stop before done: `/snapshot`. Resume: `/resume-work`. `/goals` is the omp Role for an autonomous plan.
+
+omp invocation Roles in `omp/agent/` autoload the skill of the same name: `grill`, `issues`, `ship`, `snapshot`, `goals`. Worker Roles (`researcher`, `builder`, `reviewer`, `adversary`, `small-task`) never spawn. This tree does not yet ship a `land` Role; load `/land` from vraj-ai/skills.
 
 pstack does not file issues. `issues` does. When a `verify-*` feature exists, name it in the issue's Verification field.
 
