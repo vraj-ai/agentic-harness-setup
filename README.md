@@ -5,13 +5,19 @@ the **omp Roles**, **OpenCode** profiles, and the **Prime Agent** `@`-mention
 harness, plus the **Pi** tree (`pi/`, formerly `vraj-ai/Pi-Setup`). Sync scripts
 keep live installs aligned with [vraj-ai/skills](https://github.com/vraj-ai/skills).
 
-Current version: **0.5.0** (see [`VERSION`](VERSION)).
+Current version: **0.5.1** (see [`VERSION`](VERSION)).
 
 Skills stay portable. This repo is the machine overlay. Workflow skills live in
 `vraj-ai/skills`. Agents start at [`AGENTS.md`](AGENTS.md). The operating stack
 and the decisions behind it are in [`CONTEXT/architecture.md`](CONTEXT/architecture.md).
 
-Self-merge is off (fleet ADR 0003).
+Current frontier models take ambitious, end-to-end autonomous work and
+authorized swarms: Opus 5.6, Sonnet 5.6, Gemini 4 Neon, DeepSeek V4.1 Flash
+1214, SWE 2.1, and Grok 4.7, across Claude, Google AI Pro, OpenCode Go, Devin
+Pro, and xAI.
+
+Self-merge is off (fleet ADR 0003). Open a ready-to-review PR. Never open a
+draft.
 
 ## Layout
 
@@ -70,10 +76,13 @@ Profiles live here under `opencode/`, matching `vraj-ai/skills`
 Included: `goals`, `council`, contributor, cost-aware Gemini/DeepSeek, council
 members, adversary, `/goal`.
 
-Profiles that pin OpenCode Go: `contributor` and `council-glm`
-(`opencode-go/glm-5.2`), `council-grok` and `council-adversary`
-(`opencode-go/grok-4.5`). The other council profiles pin OpenRouter or
-`openai/gpt-5.6-sol`. `goals` and `council` do not pin a model.
+Checked-in profiles still pin the last captured slugs. Profiles that pin
+OpenCode Go: `contributor` and `council-glm` (`opencode-go/glm-5.2`),
+`council-grok` and `council-adversary` (`opencode-go/grok-4.5`). The other
+council profiles pin OpenRouter or `openai/gpt-5.6-sol`. `goals` and `council`
+do not pin a model. Those pins are the files in this snapshot. The operating
+stack's current frontier models are named above and in
+[`CONTEXT/architecture.md`](CONTEXT/architecture.md).
 
 ## Keep it up to date
 
@@ -138,16 +147,22 @@ Installed via `~/.prime/agent/extensions/subagent`:
 
 See `prime-agent/extensions/subagent/README.md`.
 
-omp is the client for `/grill` → `/issues` → `/ship`, or `/goals` → `/snapshot`.
-Inside `ship`, multi-module work, a design fork, or an unknown cause runs
-pstack poteto-mode (understand → design → build → verify → interrogate → ship).
+Delivery starts with `/ship` (v5.2.0). `/grill` settles product questions.
+`/issues` queues agreed work. `/snapshot` saves unfinished work. `/land`
+(v2.1.0) drives the open PR to merge-ready and merges only with explicit
+authority. Inside `ship`, complex work uses pstack poteto-mode. omp autoloads
+`grill`, `issues`, `ship`, `snapshot`, and `goals`. Load `/land` from
+vraj-ai/skills.
 
 ## Current stack
 
-Herdr fans out to Claude Code and pi, both on OpenCode Go. The other lanes are
-the Devin CLI, Cursor cloud agents, and T3 Code with t3-pstack. pstack is set
-up in Cursor with `/setup-pstack`. Details, including what this repo does not
-install, are in [`CONTEXT/architecture.md`](CONTEXT/architecture.md).
+Frontier models on this account take end-to-end autonomous tasks and authorized
+swarms: Opus 5.6 and Sonnet 5.6 on Claude, Gemini 4 Neon on Google AI Pro,
+DeepSeek V4.1 Flash 1214 on OpenCode Go, SWE 2.1 on Devin Pro, and Grok 4.7 on
+xAI. Herdr still fans work out to Claude Code and pi. Cursor cloud agents and
+T3 Code with t3-pstack remain in the stack. pstack is set up in Cursor with
+`/setup-pstack`. Details, including what this repo does not install, are in
+[`CONTEXT/architecture.md`](CONTEXT/architecture.md).
 
 ## Pi
 

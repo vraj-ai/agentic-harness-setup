@@ -1,6 +1,6 @@
 ---
 name: verify-agentic-harness-setup
-description: Prove agentic-harness-setup by syncing, capturing, and mirror-checking in a disposable home, plus a Pi install dry-run. Use before a PR, after edits to scripts, omp, opencode, prime-agent, or pi install, and whenever an agent must show the harness still deploys.
+description: Prove agentic-harness-setup by syncing, capturing, and mirror-checking in a disposable home, plus a Pi install dry-run. Use before a PR, after edits to AGENTS.md, README, CONTEXT, scripts, omp, opencode, prime-agent, or pi install, and whenever an agent must show the harness still deploys.
 ---
 
 # Verify agentic-harness-setup
