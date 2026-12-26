@@ -185,3 +185,7 @@ the real home directory or commit the pi mirror.
 - No secrets. Keys stay in local auth stores.
 - Do not treat `smol` / `task` / `advisor` as worker identities. Those are omp
   model aliases. Spawn the named Worker Roles instead.
+
+### Fleet agent guidance
+
+After installing the Desk instruction, append [Fleet practices](fleet-practices.md) once to the shared agent instructions. Keep existing provider rules and client symlinks intact. Install the [private preview skill](skills/private-preview/SKILL.md) in the shared skills directory and link it into clients that use separate skill folders. These opt-in files are independent of the general sync. To roll back, remove only the block between the fleet-practices start and end markers, including the markers. Preserve later edits outside that block. Compare the skill with the installed version before removing only the unchanged links and files created for this install.
