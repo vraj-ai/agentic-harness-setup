@@ -9,5 +9,5 @@ In T3 Code, use orchestrator_capabilities and delegate_task for named subagents.
 
 Verify benchmark output before naming a winner. If results are missing, report the cause and leave the decision open.
 
-When the owner asks to try a website or requests a preview link, use the private-preview skill when the host permits it. Respect requests for local-only access.
+When the owner asks to run a site for them to try, assume they are on another device. Use the private-preview skill and return a private HTTPS link when the host permits it. A localhost URL only works on this machine. Respect requests for local-only access.
 <!-- fleet-practices:end -->
